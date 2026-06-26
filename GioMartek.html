@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GioMarket | Tu tienda favorita</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- PALETA DE COLORES LILA --- */
+        :root {
+            --lila-principal: #9d4edd;
+            --lila-oscuro: #7b2cbf;
+            --lila-claro: #e0aaff;
+            --lila-fondo: #f3e5f5;
+            --blanco: #ffffff;
+            --gris-texto: #333333;
+            --gris-claro: #eaeaea;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--lila-fondo);
+            color: var(--gris-texto);
+            overflow-x: hidden;
+        }
+
+        /* --- HEADER --- */
+        header {
+            background-color: var(--lila-oscuro);
+            color: var(--blanco);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 10px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--blanco);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            color: var(--lila-claro);
+        }
+
+        .search-box {
+            flex: 1;
+            display: flex;
+            background: var(--blanco);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px;
+            border: none;
+            outline: none;
+            font-size: 14px;
+        }
+
+        .search-box button {
+            background: var(--lila-principal);
+            border: none;
+            color: var(--blanco);
+            padding: 0 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .search-box button:hover {
+            background: var(--lila-oscuro);
+        }
+
+        .header-icons {
+            display: flex;
+            gap: 20px;
+            font-size: 18px;
+        }
+
+        .header-icons div {
+            color: var(--blanco);
+            text-decoration: none;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.3s;
+        }
+
+        .header-icons div:hover {
+            color: var(--lila-claro);
+        }
+
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: #ff4d4d;
+            color: white;
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: 50%;
+            display: none;
+        }
+
+        /* Subnavegación */
+        .header-bottom {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--blanco);
+            text-decoration: none;
+            opacity: 0.9;
+        }
+
+        /* --- CONTENIDOR PRINCIPAL --- */
+        main {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+            min-height: 70vh;
+        }
+
+        /* --- BANNER --- */
+        .banner-carousel {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--lila-principal), var(--lila-claro));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 40px;
+            color: var(--blanco);
+            margin-bottom: 30px;
+        }
+
+        .banner-text h2 { font-size: 32px; margin-bottom: 5px;}
+        .banner-text p { font-size: 16px; margin-bottom: 15px; opacity: 0.9;}
+        .banner-btn {
+            background: var(--blanco);
+            color: var(--lila-oscuro);
+            padding: 8px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        /* --- CATEGORÍAS --- */
+        .section-title {
+            font-size: 22px;
+            margin: 20px 0 15px 0;
+            color: var(--lila-oscuro);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .category-card {
+            background: var(--blanco);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .category-card.active {
+            border-color: var(--lila-principal);
+            background-color: #fbf7fe;
+        }
+
+        .category-card i {
+            font-size: 24px;
+            color: var(--lila-principal);
+            margin-bottom: 8px;
+        }
+
+        /* --- CARDS DE PRODUCTOS (Estilo Mercado Libre) --- */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background: var(--blanco);
+            border-radius: 8px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eaeaea;
+            transition: box-shadow 0.3s, transform 0.3s;
+        }
+
+        .product-card:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 7px 15px rgba(0,0,0,0.1); 
+        }
+
+        .product-img-container {
+            height: 220px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 15px;
+        }
+
+        .product-img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            transition: transform 0.2s ease-in-out;
+        }
+
+        .tag-envio {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #00a650; /* Verde Mercado Libre */
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+            z-index: 10;
+        }
+
+        .product-info {
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+            border-top: 1px solid #f5f5f5;
+        }
+
+        .product-title {
+            font-size: 14px;
+            font-weight: 400;
+            margin-bottom: 8px;
+            height: 40px;
+            overflow: hidden;
+            color: #333333;
+            line-height: 1.4;
+        }
+
+        .product-price {
+            font-size: 22px;
+            font-weight: 400;
+            color: #333333;
+        }
+
+        .product-shipping {
+            font-size: 12px;
+            color: #00a650; /* Verde Mercado Libre */
+            font-weight: 600;
+            margin: 5px 0 15px 0;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .btn-add-cart {
+            margin-top: auto;
+            background: var(--lila-principal);
+            color: var(--blanco);
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.2s;
+        }
+
+        .btn-add-cart:hover { background: var(--lila-oscuro); }
+
+        /* --- MENÚ LATERAL DEL CARRITO (SIDEBAR) --- */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -350px;
+            width: 350px;
+            height: 100%;
+            background: var(--blanco);
+            box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            z-index: 2000;
+            transition: right 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-sidebar.open { right: 0; }
+
+        .cart-header {
+            background: var(--lila-oscuro);
+            color: var(--blanco);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .close-cart { cursor: pointer; font-size: 20px; }
+
+        .cart-items {
+            flex-grow: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--gris-claro);
+        }
+
+        .cart-item-img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            background: #ffffff;
+            border: 1px solid #eee;
+            border-radius: 4px;
+        }
+
+        .cart-item-details { flex-grow: 1; }
+        .cart-item-title { font-size: 12px; font-weight: bold; }
+        .cart-item-price { color: var(--lila-principal); font-weight: bold; font-size: 14px; }
+        
+        .cart-item-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 5px;
+        }
+        .qty-btn {
+            background: var(--lila-fondo);
+            border: none;
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .cart-footer {
+            padding: 20px;
+            background: var(--lila-fondo);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .btn-checkout {
+            width: 100%;
+            background: #00a650;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* --- NUEVOS ESTILOS DEL FORMULARIO DE FORMALIZACIÓN DE COMPRA --- */
+        .checkout-form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 5px 0;
+        }
+        .checkout-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+        .checkout-group label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #555;
+        }
+        .checkout-group input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 13px;
+            outline: none;
+        }
+        .checkout-group input:focus {
+            border-color: var(--lila-principal);
+        }
+        .method-selector {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 5px;
+        }
+        .method-btn {
+            padding: 8px;
+            background: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .method-btn.active {
+            background: var(--lila-principal);
+            color: white;
+            border-color: var(--lila-oscuro);
+        }
+        .btn-back-to-cart {
+            width: 100%;
+            background: #666;
+            color: white;
+            border: none;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 8px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+        /* --- ESTILOS AGREGADOS: MODAL DEL PANEL DE ADMINISTRACIÓN --- */
+        .admin-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            align-items: center;
+            justify-content: center;
+        }
+        .admin-content {
+            background: var(--blanco);
+            width: 90%;
+            max-width: 650px;
+            max-height: 85vh;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+        }
+        .admin-header {
+            background: #3a0ca3;
+            color: var(--blanco);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-body {
+            padding: 20px;
+            overflow-y: auto;
+            font-size: 14px;
+        }
+        .admin-section {
+            margin-bottom: 20px;
+        }
+        .admin-section h4 {
+            color: var(--lila-oscuro);
+            margin-bottom: 8px;
+            border-bottom: 2px solid var(--lila-fondo);
+            padding-bottom: 4px;
+        }
+        .admin-list {
+            background: #f9f9f9;
+            padding: 10px;
+            border-radius: 6px;
+            max-height: 150px;
+            overflow-y: auto;
+            font-family: monospace;
+            white-space: pre-wrap;
+            font-size: 12px;
+            border: 1px solid #ddd;
+        }
+        .btn-admin-download {
+            background: var(--lila-principal);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            font-size: 14px;
+            transition: background 0.2s;
+        }
+        .btn-admin-download:hover { background: var(--lila-oscuro); }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #3a0ca3;
+            color: var(--blanco);
+            padding: 20px;
+            text-align: center;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-container">
+            <div class="header-top">
+                <a href="#" class="logo" onclick="mostrarTodos()"><i class="fa-solid fa-bag-shopping"></i> Gio<span>Market</span></a>
+                
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="Buscar por nombre (ej. celular, tenis, mochila)..." onkeyup="buscarProducto()">
+                    <button onclick="buscarProducto()"><i class="fa-solid fa-magnifying-glass"></i></button>
+                </div>
+
+                <div class="header-icons">
+                    <div id="cart-icon" onclick="toggleCart()"><i class="fa-solid fa-cart-shopping"></i><span class="cart-count" id="cart-counter">0</span></div>
+                </div>
+            </div>
+            <div class="header-bottom">
+                <ul class="nav-links">
+                    <li><a href="#" onclick="mostrarTodos()">Todos los Productos</a></li>
+                    <li><a href="#" onclick="filtrarDescuentos()">Ofertas Relámpago</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-sidebar" id="cart-sidebar">
+        <div class="cart-header">
+            <h3 id="sidebar-title">Tu Carrito</h3>
+            <i class="fa-solid fa-xmark close-cart" onclick="toggleCart()"></i>
+        </div>
+        <div class="cart-items" id="cart-items-container">
+            </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cart-total-val">$0</span>
+            </div>
+            <div id="cart-actions-box">
+                <button class="btn-checkout" onclick="irAlCheckout()">Proceder al pago</button>
+            </div>
+        </div>
+    </div>
+
+    <main>
+        <section class="banner-carousel">
+            <div class="banner-text">
+                <h2>Semana GioMarket</h2>
+                <p>¡Aprovecha envíos gratis y descuentos de estudio en toda la tienda lila!</p>
+                <button class="banner-btn" onclick="filtrarDescuentos()">Ver Ofertas</button>
+            </div>
+            <div style="font-size: 80px; opacity: 0.2;"><i class="fa-solid fa-bolt"></i></div>
+        </section>
+
+        <h3 class="section-title">Categorías</h3>
+        <section class="categories-grid">
+            <div class="category-card active" id="cat-all" onclick="filtrarCategoria('all')"><i class="fa-solid fa-border-all"></i><p>Todo</p></div>
+            <div class="category-card" id="cat-tecnologia" onclick="filtrarCategoria('tecnologia')"><i class="fa-solid fa-laptop"></i><p>Tecnología</p></div>
+            <div class="category-card" id="cat-moda" onclick="filtrarCategoria('moda')"><i class="fa-solid fa-shirt"></i><p>Moda</p></div>
+            <div class="category-card" id="cat-deportes" onclick="filtrarCategoria('deportes')"><i class="fa-solid fa-dumbbell"></i><p>Deportes</p></div>
+        </section>
+
+        <h3 class="section-title" id="grid-title">Productos disponibles</h3>
+        <section class="products-grid" id="products-container">
+            </section>
+    </main>
+
+    <footer>
+        <p style="cursor: pointer;" onclick="abrirAdminPanel()">&copy; 2026 GioMarket S.A. de C.V. Todos los derechos reservados.</p>
+    </footer>
+
+    <div class="admin-modal" id="admin-modal">
+        <div class="admin-content">
+            <div class="admin-header">
+                <h3><i class="fa-solid fa-lock"></i> Panel de Administración - GioMarket</h3>
+                <i class="fa-solid fa-xmark close-cart" onclick="cerrarAdminPanel()"></i>
+            </div>
+            <div class="admin-body">
+                <div class="admin-section">
+                    <h4><i class="fa-solid fa-users"></i> Usuarios Registrados (Direcciones Ingresadas)</h4>
+                    <div class="admin-list" id="admin-usuarios-list">Ningún usuario ha completado datos de envío aún.</div>
+                </div>
+                <div class="admin-section">
+                    <h4><i class="fa-solid fa-box-open"></i> Historial de Pedidos</h4>
+                    <div class="admin-list" id="admin-pedidos-list">No se han realizado pedidos en esta sesión.</div>
+                </div>
+                <button class="btn-admin-download" onclick="descargarInformacionTxt()"><i class="fa-solid fa-file-arrow-down"></i> Descargar Datos para Bloc de Notas (.txt)</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // BASE DE DATOS AMPLIADA A 20 PRODUCTOS CON FONDOS BLANCOS
+        const productos = [
+            // --- TECNOLOGÍA ---
+            { id: 1, nombre: "Apple iPhone 13 128gb - Color Azul", precio: 11499, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1632661674596-df8be070a5c5?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 2, nombre: "Audífonos Inalámbricos Bluetooth Sony WH-CH520 Blancos", precio: 1099, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1546435770-a3e426bf472b?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 3, nombre: "Apple Watch SE (2a Generación) GPS Caja de Aluminio", precio: 4499, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1542496658-e33a6d0d50f6?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 4, nombre: "Laptop HP Laptop 15-dy2056la Intel Core i3 8GB RAM", precio: 8299, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 5, nombre: "Consola Nintendo Switch OLED 64GB Edición Standard", precio: 5199, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1578301978693-85fa9c0320b9?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 16, nombre: "Bocina Inteligente Echo Dot de 5a Generación con Alexa", precio: 999, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1543512214-318c7553f230?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 17, nombre: "Cámara de Seguridad Wi-Fi Full HD Visión Nocturna 360", precio: 649, categoria: "tecnologia", img: "https://images.unsplash.com/photo-1557862921-37829c790f19?w=500&auto=format&fit=crop&q=80", oferta: true },
+
+            // --- MODA ---
+            { id: 6, nombre: "Playera Tipo Polo de Algodón Básica para Hombre", precio: 299, categoria: "moda", img: "https://images.unsplash.com/photo-1581655353564-df123a1eb820?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 7, nombre: "Mochila Urbana Porta Laptop Impermeable Reforzada", precio: 549, categoria: "moda", img: "https://images.unsplash.com/photo-1622560480605-d83c853bc5c3?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 8, nombre: "Lentes De Sol Estilo Aviador Clásicos Unisex Retro", precio: 249, categoria: "moda", img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 9, nombre: "Sudadera Hoodie de Algodón Oversize Confort", precio: 480, categoria: "moda", img: "https://images.unsplash.com/photo-1556821840-3a63f95609a7?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 10, nombre: "Gorra Deportiva Ajustable Trucker Clásica", precio: 199, categoria: "moda", img: "https://images.unsplash.com/photo-1588850561407-ed78c282e89b?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 18, nombre: "Tenis Blancos Urbanos de Piel Sintética Casuales", precio: 799, categoria: "moda", img: "https://images.unsplash.com/photo-1600185365483-26d7a4cc7519?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 19, nombre: "Cartera Minimalista de Piel Con Bloqueo RFID Premium", precio: 349, categoria: "moda", img: "https://images.unsplash.com/photo-1627123424574-724758594e93?w=500&auto=format&fit=crop&q=80", oferta: false },
+
+            // --- DEPORTES ---
+            { id: 11, nombre: "Tenis Deportivos para Correr Running Confort", precio: 1390, categoria: "deportes", img: "https://images.unsplash.com/photo-1606107557195-0e29a4b5b4aa?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 12, nombre: "Mancuerna Hexagonal de Hierro Neopreno 5 Lb", precio: 250, categoria: "deportes", img: "https://images.unsplash.com/photo-1638536532686-d610adfc8e5c?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 13, nombre: "Tapete de Yoga Antideslizante Fitness Lila 6mm", precio: 349, categoria: "deportes", img: "https://images.unsplash.com/photo-1518611012118-696072aa579a?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 14, nombre: "Termo de Acero Inoxidable Insulado de 32 Oz", precio: 299, categoria: "deportes", img: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?w=500&auto=format&fit=crop&q=80", oferta: false },
+            { id: 20, nombre: "Cuerda para Saltar de Alta Velocidad Crossfit Fitness", precio: 179, categoria: "deportes", img: "https://images.unsplash.com/photo-1434608519344-49d77a699e1d?w=500&auto=format&fit=crop&q=80", oferta: true },
+            { id: 21, nombre: "Bandas de Resistencia Elásticas para Ejercicio Pack de 5", precio: 219, categoria: "deportes", img: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?w=500&auto=format&fit=crop&q=80", oferta: false }
+        ];
+
+        let carrito = [];
+        let metodoPagoSeleccionado = 'tarjeta'; // Estado para alternar campos de pago
+
+        // --- ARRAYS DE MEMORIA PARA LA ADMINISTRADORA ---
+        let adminUsuarios = [];
+        let adminPedidos = [];
+
+        // 1. RENDERIZAR PRODUCTOS EN PANTALLA
+        function mostrarProductos(lista) {
+            const container = document.getElementById('products-container');
+            container.innerHTML = "";
+            
+            if(lista.length === 0) {
+                container.innerHTML = `<p style="grid-column: 1/-1; text-align:center; padding: 40px; font-weight: 500;">No encontramos productos que coincidan con tu búsqueda.</p>`;
+                return;
+            }
+
+            lista.forEach(p => {
+                container.innerHTML += `
+                    <div class="product-card">
+                        <div class="product-img-container">
+                            ${p.oferta ? '<span class="tag-envio"><i class="fa-solid fa-bolt"></i> FULL</span>' : ''}
+                            <img class="product-img" src="${p.img}" alt="${p.nombre}">
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${p.nombre}</div>
+                            <div class="product-price">$${p.precio.toLocaleString()}</div>
+                            <div class="product-shipping">Envío gratis el mismo día</div>
+                            <button class="btn-add-cart" onclick="agregarAlCarrito(${p.id})">Agregar al carrito</button>
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // Inicializar la app
+        mostrarProductos(productos);
+
+        // 2. BUSCADOR EN TIEMPO REAL
+        function buscarProducto() {
+            const texto = document.getElementById('search-input').value.toLowerCase();
+            const filtrados = productos.filter(p => p.nombre.toLowerCase().includes(texto));
+            document.getElementById('grid-title').innerText = texto ? `Resultados para: "${texto}"` : "Productos disponibles";
+            mostrarProductos(filtrados);
+        }
+
+        // 3. FILTRAR POR CATEGORÍAS
+        function filtrarCategoria(cat) {
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            
+            if(cat === 'all') {
+                document.getElementById('cat-all').classList.add('active');
+                document.getElementById('grid-title').innerText = "Productos disponibles";
+                mostrarProductos(productos);
+            } else {
+                document.getElementById(`cat-${cat}`).classList.add('active');
+                const filtrados = productos.filter(p => p.categoria === cat);
+                
+                let nombresCat = { tecnologia: "Tecnología", moda: "Moda y Accesorios", deportes: "Deportes y Fitness" };
+                document.getElementById('grid-title').innerText = `Categoría: ${nombresCat[cat]}`;
+                mostrarProductos(filtrados);
+            }
+        }
+
+        // 4. FILTRAR SOLO OFERTAS
+        function filtrarDescuentos() {
+            document.querySelectorAll('.category-card').forEach(card => card.classList.remove('active'));
+            const filtrados = productos.filter(p => p.oferta === true);
+            document.getElementById('grid-title').innerText = "Ofertas Destacadas FULL";
+            mostrarProductos(filtrados);
+        }
+
+        function mostrarTodos() {
+            document.getElementById('search-input').value = "";
+            filtrarCategoria('all');
+        }
+
+        // 5. LÓGICA DEL CARRITO
+        function toggleCart() {
+            document.getElementById('cart-sidebar').classList.toggle('open');
+            // Al reabrir o cerrar, aseguramos que regrese al formato de vista carrito común
+            if(!document.getElementById('cart-sidebar').classList.contains('open')) {
+                actualizarInterfazCarrito();
+            }
+        }
+
+        function agregarAlCarrito(id) {
+            const producto = productos.find(p => p.id === id);
+            const existe = carrito.find(item => item.id === id);
+
+            if(existe) {
+                existe.cantidad++;
+            } else {
+                carrito.push({ ...producto, cantidad: 1 });
+            }
+            actualizarInterfazCarrito();
+            document.getElementById('cart-sidebar').classList.add('open');
+        }
+
+        function cambiarCantidad(id, cambio) {
+            const item = carrito.find(p => p.id === id);
+            if(item) {
+                item.cantidad += cambio;
+                if(item.cantidad <= 0) {
+                    carrito = carrito.filter(p => p.id !== id);
+                }
+            }
+            actualizarInterfazCarrito();
+        }
+
+        function actualizarInterfazCarrito() {
+            document.getElementById('sidebar-title').innerText = "Tu Carrito";
+            const totalItems = carrito.reduce((sum, item) => sum + item.cantidad, 0);
+            const counter = document.getElementById('cart-counter');
+            
+            if(totalItems > 0) {
+                counter.innerText = totalItems;
+                counter.style.display = "block";
+            } else {
+                counter.style.display = "none";
+            }
+
+            const container = document.getElementById('cart-items-container');
+            container.innerHTML = "";
+            
+            let granTotal = 0;
+
+            carrito.forEach(item => {
+                granTotal += item.precio * item.cantidad;
+                container.innerHTML += `
+                    <div class="cart-item">
+                        <img class="cart-item-img" src="${item.img}" alt="${item.nombre}">
+                        <div class="cart-item-details">
+                            <div class="cart-item-title">${item.nombre}</div>
+                            <div class="cart-item-price">$${(item.precio * item.cantidad).toLocaleString()}</div>
+                            <div class="cart-item-qty">
+                                <button class="qty-btn" onclick="cambiarCantidad(${item.id}, -1)">-</button>
+                                <span>${item.cantidad}</span>
+                                <button class="qty-btn" onclick="cambiarCantidad(${item.id}, 1)">+</button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('cart-total-val').innerText = `$${granTotal.toLocaleString()}`;
+            document.getElementById('cart-actions-box').innerHTML = `<button class="btn-checkout" onclick="irAlCheckout()">Proceder al pago</button>`;
+        }
+
+        // --- 6. FUNCIONES NUEVAS: SECCIÓN CHECKOUT DINÁMICO ---
+        function irAlCheckout() {
+            if(carrito.length === 0) {
+                alert("Tu carrito de GioMarket está vacío.");
+                return;
+            }
+
+            document.getElementById('sidebar-title').innerText = "Datos de Pago y Envío";
+            const container = document.getElementById('cart-items-container');
+            
+            // Reemplazar la lista de productos por el Formulario Dinámico de Compra
+            container.innerHTML = `
+                <div class="checkout-form-container">
+                    <h4 style="font-size:14px; color:var(--lila-oscuro); margin-bottom:5px;"><i class="fa-truck fa-solid"></i> Dirección de Entrega</h4>
+                    <div class="checkout-group">
+                        <label>Calle y Número *</label>
+                        <input type="text" id="chk-calle" placeholder="Ej. Av. Reforma 123">
+                    </div>
+                    <div class="checkout-group">
+                        <label>Colonia / Sector *</label>
+                        <input type="text" id="chk-colonia" placeholder="Ej. Centro">
+                    </div>
+                    <div class="checkout-group">
+                        <label>Ciudad y Estado *</label>
+                        <input type="text" id="chk-ciudad" placeholder="Ej. Monterrey, Nuevo León">
+                    </div>
+                    <div class="checkout-group">
+                        <label>Código Postal *</label>
+                        <input type="text" id="chk-cp" placeholder="Ej. 64000" maxlength="5">
+                    </div>
+
+                    <hr style="border:none; border-top:1px dashed #ccc; margin:10px 0;">
+                    
+                    <h4 style="font-size:14px; color:var(--lila-oscuro);"><i class="fa-solid fa-credit-card"></i> Método de Pago</h4>
+                    <div class="method-selector">
+                        <div class="method-btn active" id="btn-pay-card" onclick="cambiarMetodoPago('tarjeta')">Tarjeta</div>
+                        <div class="method-btn" id="btn-pay-store" onclick="cambiarMetodoPago('tienda')">Pago en Oxxo/Tienda</div>
+                    </div>
+
+                    <div id="payment-dynamic-fields" style="margin-top:10px;">
+                        <div class="checkout-group">
+                            <label>Número de Tarjeta *</label>
+                            <input type="text" id="chk-tarjeta-num" placeholder="0000 0000 0000 0000" maxlength="16">
+                        </div>
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
+                            <div class="checkout-group">
+                                <label>Vencimiento *</label>
+                                <input type="text" id="chk-tarjeta-venc" placeholder="MM/AA" maxlength="5">
+                            </div>
+                            <div class="checkout-group">
+                                <label>CVC *</label>
+                                <input type="password" id="chk-tarjeta-cvc" placeholder="123" maxlength="3">
+                            </div>
+                        </div>
+                    </div>
+
+                    <button class="btn-back-to-cart" onclick="actualizarInterfazCarrito()"><i class="fa-solid fa-arrow-left"></i> Modificar Carrito</button>
+                </div>
+            `;
+
+            // Cambiar el botón inferior por el accionador final de validación
+            document.getElementById('cart-actions-box').innerHTML = `<button class="btn-checkout" onclick="procesarCompraFinal()">Finalizar Compra</button>`;
+        }
+
+        function cambiarMetodoPago(metodo) {
+            metodoPagoSeleccionado = metodo;
+            const fieldsContainer = document.getElementById('payment-dynamic-fields');
+            const btnCard = document.getElementById('btn-pay-card');
+            const btnStore = document.getElementById('btn-pay-store');
+
+            if (metodo === 'tarjeta') {
+                btnCard.classList.add('active');
+                btnStore.classList.remove('active');
+                fieldsContainer.innerHTML = `
+                    <div class="checkout-group">
+                        <label>Número de Tarjeta *</label>
+                        <input type="text" id="chk-tarjeta-num" placeholder="0000 0000 0000 0000" maxlength="16">
+                    </div>
+                    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:8px;">
+                        <div class="checkout-group">
+                            <label>Vencimiento *</label>
+                            <input type="text" id="chk-tarjeta-venc" placeholder="MM/AA" maxlength="5">
+                        </div>
+                        <div class="checkout-group">
+                            <label>CVC *</label>
+                            <input type="password" id="chk-tarjeta-cvc" placeholder="123" maxlength="3">
+                        </div>
+                    </div>
+                `;
+            } else {
+                btnCard.classList.remove('active');
+                btnStore.classList.add('active');
+                fieldsContainer.innerHTML = `
+                    <div style="background: #fff8e1; border: 1px solid #ffe082; padding: 10px; border-radius: 4px; font-size: 12px; color: #b78103; line-height: 1.4;">
+                        <i class="fa-solid fa-info-circle"></i> Al finalizar, se generará una referencia de pago con vigencia de 48 horas. Podrás liquidarla en cualquier sucursal OXXO o tienda de autoservicio autorizada.
+                    </div>
+                `;
+            }
+        }
+
+        // 7. VALIDACIÓN Y PROCESAMIENTO DE LA COMPRA
+        function procesarCompraFinal() {
+            // Validar campos de envío comunes
+            const calle = document.getElementById('chk-calle').value.trim();
+            const colonia = document.getElementById('chk-colonia').value.trim();
+            const ciudad = document.getElementById('chk-ciudad').value.trim();
+            const cp = document.getElementById('chk-cp').value.trim();
+
+            if (!calle || !colonia || !ciudad || !cp) {
+                alert("Por favor, completa todos los campos de la dirección de entrega.");
+                return;
+            }
+
+            if (cp.length < 5 || isNaN(cp)) {
+                alert("Por favor, ingresa un código postal válido de 5 dígitos.");
+                return;
+            }
+
+            // Validar campos condicionales de tarjeta si aplica
+            if (metodoPagoSeleccionado === 'tarjeta') {
+                const tarjetaNum = document.getElementById('chk-tarjeta-num').value.trim();
+                const tarjetaVenc = document.getElementById('chk-tarjeta-venc').value.trim();
+                const tarjetaCvc = document.getElementById('chk-tarjeta-cvc').value.trim();
+
+                if (!tarjetaNum || !tarjetaVenc || !tarjetaCvc) {
+                    alert("Por favor, completa todos los datos de tu tarjeta bancaria.");
+                    return;
+                }
+
+                if (tarjetaNum.length < 16 || isNaN(tarjetaNum)) {
+                    alert("El número de tarjeta debe contener 16 dígitos numéricos.");
+                    return;
+                }
+
+                if (tarjetaCvc.length < 3 || isNaN(tarjetaCvc)) {
+                    alert("El código CVC debe contener 3 dígitos numéricos.");
+                    return;
+                }
+            }
+
+            // Simulación de éxito de compra
+            const totalCompra = document.getElementById('cart-total-val').innerText;
+            const fechaActual = new Date().toLocaleString();
+            const direccionCompleta = `${calle}, Col. ${colonia}, ${ciudad}, C.P. ${cp}`;
+            
+            // --- CÓDIGO AGREGADO: GUARDAR DATOS EN LOS HISTORIALES DE ADMINISTRACIÓN ---
+            // 1. Guardar Usuario / Dirección (si no está ya en la lista)
+            if(!adminUsuarios.includes(direccionCompleta)) {
+                adminUsuarios.push(direccionCompleta);
+            }
+
+            // 2. Formatear y compilar los productos del pedido actual
+            let detallesProductos = carrito.map(item => `   - ${item.nombre} (x${item.cantidad}) -> $${(item.precio * item.cantidad).toLocaleString()}`).join("\n");
+            let idPedido = Math.floor(1000 + Math.random() * 9000);
+            let estructuraPedido = `Pedido #${idPedido} [${fechaActual}]\nDestinatario: ${direccionCompleta}\nMétodo de Pago: ${metodoPagoSeleccionado.toUpperCase()}\nProductos:\n${detallesProductos}\nTotal: ${totalCompra}\n--------------------------------------`;
+            
+            adminPedidos.push(estructuraPedido);
+            actualizarListasAdminVisuales();
+            // --------------------------------------------------------------------------
+
+            if (metodoPagoSeleccionado === 'tarjeta') {
+                alert(`¡Pago autorizado con éxito!\n\nTu pedido de GioMarket por un total de ${totalCompra} ha sido confirmado y va en camino a:\n${calle}, Col. ${colonia}, ${ciudad}.`);
+            } else {
+                const referencia = Math.floor(100000000000 + Math.random() * 900000000000);
+                alert(`¡Orden de compra generada exitosamente!\n\nPor favor acude a tu tienda más cercana con la siguiente referencia:\n👉 ${referencia}\nTotal a pagar: ${totalCompra}\n\nUna vez validado el pago, se enviará a tu domicilio.`);
+            }
+
+            // Vaciar el carrito y reiniciar la interfaz
+            carrito = [];
+            actualizarInterfazCarrito();
+            toggleCart();
+        }
+
+        // --- 8. NUEVAS FUNCIONES DE CONTROL EXCLUSIVAS PARA ADMINISTRACIÓN ---
+        function abrirAdminPanel() {
+            document.getElementById('admin-modal').style.display = 'flex';
+        }
+
+        function cerrarAdminPanel() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+
+        function actualizarListasAdminVisuales() {
+            const uList = document.getElementById('admin-usuarios-list');
+            const pList = document.getElementById('admin-pedidos-list');
+
+            if(adminUsuarios.length > 0) {
+                uList.innerText = adminUsuarios.map((user, index) => `${index + 1}. Dirección: ${user}`).join("\n");
+            }
+            if(adminPedidos.length > 0) {
+                pList.innerText = adminPedidos.join("\n\n");
+            }
+        }
+
+        function descargarInformacionTxt() {
+            if(adminUsuarios.length === 0 && adminPedidos.length === 0) {
+                alert("No hay datos cargados para exportar en esta sesión.");
+                return;
+            }
+
+            // Crear el formato del texto final para el bloc de notas
+            let contenidoTxt = "==================================================\n";
+            contenidoTxt += "        REPORTE DE ADMINISTRACIÓN - GIOMARKET       \n";
+            contenidoTxt += `        Fecha de descarga: ${new Date().toLocaleString()}  \n`;
+            contenidoTxt += "==================================================\n\n";
+
+            contenidoTxt += ">> USUARIOS / DIRECCIONES REGISTRADAS:\n";
+            if(adminUsuarios.length === 0) {
+                contenidoTxt += "Sin registros.\n";
+            } else {
+                adminUsuarios.forEach((u, i) => { contenidoTxt += `[User/Dir ${i+1}]: ${u}\n`; });
+            }
+
+            contenidoTxt += "\n==================================================\n\n";
+            contenidoTxt += ">> HISTORIAL DETALLADO DE PEDIDOS:\n\n";
+            if(adminPedidos.length === 0) {
+                contenidoTxt += "Sin pedidos realizados.\n";
+            } else {
+                contenidoTxt += adminPedidos.join("\n\n");
+            }
+
+            // Generar la descarga directa del archivo .txt plano
+            const blob = new Blob([contenidoTxt], { type: 'text/plain;charset=utf-8' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `GioMarket_Reporte_Admin_${Date.now()}.txt`;
+            link.click();
+            URL.revokeObjectURL(link.href);
+        }
+    </script>
+</body>
+</html>
